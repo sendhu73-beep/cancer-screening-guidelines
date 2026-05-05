@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancer Clinical Validity Explorer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container" id="app-container">
+        <header>
+            <h1>Cancer Clinical Validity Explorer</h1>
+            <p class="subtitle" id="workbook-info">Loading workbook info...</p>
+        </header>
+
+        <nav class="tab-bar">
+            <button class="tab active" data-view="screening">Screening Lookup</button>
+            <button class="tab" data-view="explorer">Workbook Explorer</button>
+            <button class="tab" data-view="summary">Gene Summary</button>
+        </nav>
+
+        <!-- Screening Lookup (Phase 1 — unchanged) -->
+        <div id="view-screening" class="view">
+            <section class="filters">
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label for="gene-select">Gene</label>
+                        <select id="gene-select">
+                            <option value="">Select a gene...</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="category-select">Main Category</label>
+                        <select id="category-select" disabled>
+                            <option value="">Select a gene first...</option>
+                        </select>
+                    </div>
+                    <div class="filter-group filter-actions">
+                        <button id="reset-btn" type="button">Reset</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="results" id="results-section">
+                <p class="placeholder">Select a Gene and Main Category to view screening guidelines.</p>
+            </section>
+        </div>
+
+        <!-- Workbook Explorer (Phase 2) -->
+        <div id="view-explorer" class="view" style="display:none">
+            <div id="sheet-list" class="sheet-list">
+                <p class="placeholder">Loading sheets...</p>
+            </div>
+
+            <div id="explorer-info" class="explorer-info" style="display:none"></div>
+
+            <div id="explorer-controls" class="explorer-controls" style="display:none">
+                <div class="filter-group">
+                    <label for="explorer-search">Search</label>
+                    <input type="text" id="explorer-search" placeholder="Search across all columns...">
+                </div>
+                <div class="filter-group" id="explorer-gene-group" style="display:none">
+                    <label for="explorer-gene">Gene</label>
+                    <select id="explorer-gene">
+                        <option value="">All genes</option>
+                    </select>
+                </div>
+                <div class="filter-group filter-actions">
+                    <button id="explorer-reset-btn" type="button">Reset</button>
+                </div>
+            </div>
+
+            <div id="explorer-results"></div>
+
+            <div id="explorer-pagination" class="pagination" style="display:none">
+                <button id="page-prev" type="button">&laquo; Previous</button>
+                <span id="page-info" class="page-info"></span>
+                <button id="page-next" type="button">Next &raquo;</button>
+            </div>
+        </div>
+        <!-- Gene Summary (Phase 3) -->
+        <div id="view-summary" class="view" style="display:none">
+            <div class="summary-controls">
+                <div class="filter-group">
+                    <label for="summary-gene">Gene</label>
+                    <select id="summary-gene">
+                        <option value="">Select a gene...</option>
+                    </select>
+                </div>
+                <div class="filter-group filter-actions">
+                    <button id="summary-export-btn" type="button" disabled>Export CSV</button>
+                </div>
+            </div>
+
+            <div id="summary-stats" class="summary-stats" style="display:none"></div>
+            <div id="summary-jump-links" class="jump-links" style="display:none"></div>
+            <div id="summary-sections">
+                <p class="placeholder">Select a Gene to view its data across all sheets.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/table-utils.js"></script>
+    <script src="/static/app.js"></script>
+    <script src="/static/explorer.js"></script>
+    <script src="/static/summary.js"></script>
+</body>
+</html>

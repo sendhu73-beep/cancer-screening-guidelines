@@ -1,0 +1,662 @@
+/* ============================================================
+   Cancer Clinical Validity Explorer — Dashboard Styles
+   Color palette:
+     Primary accent:  teal   #0d9488 / #14b8a6
+     Secondary:       indigo #6366f1 / #818cf8
+     Dark header:     slate  #0f172a / #1e293b
+     Background:      gray   #f0f4f8 → #e8eef5
+     Cards:           white  #ffffff
+     Borders:         gray   #e2e8f0
+   ============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, #f0f4f8 0%, #e8eef5 100%);
+    color: #1e293b;
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+/* === Layout === */
+
+.container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+.container-wide {
+    max-width: 1440px;
+}
+
+/* === Header === */
+
+header {
+    margin-bottom: 1.75rem;
+}
+
+header h1 {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+}
+
+.subtitle {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-top: 0.3rem;
+}
+
+/* === Card system === */
+
+.card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+}
+
+.card-teal {
+    border-top: 3px solid #14b8a6;
+}
+
+.card-indigo {
+    border-top: 3px solid #818cf8;
+}
+
+.card-violet {
+    border-top: 3px solid #a78bfa;
+}
+
+/* === Tab Navigation === */
+
+.tab-bar {
+    display: flex;
+    gap: 0;
+    border-bottom: 2px solid #e2e8f0;
+    margin-bottom: 1.5rem;
+}
+
+.tab {
+    padding: 0.65rem 1.5rem;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #64748b;
+    cursor: pointer;
+    margin-bottom: -2px;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.tab:hover {
+    color: #334155;
+    background: none;
+}
+
+.tab.active {
+    color: #0f172a;
+    border-bottom-color: #0d9488;
+    font-weight: 600;
+}
+
+/* === Filters & Controls (shared card style) === */
+
+.filters,
+.explorer-controls,
+.summary-controls {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.filters {
+    border-top: 3px solid #14b8a6;
+}
+
+.explorer-controls {
+    border-top: 3px solid #818cf8;
+}
+
+.summary-controls {
+    border-top: 3px solid #a78bfa;
+}
+
+.filter-row,
+.explorer-controls,
+.summary-controls {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.filter-group label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.filter-actions {
+    margin-left: auto;
+}
+
+/* === Form elements === */
+
+select {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background: #fff;
+    color: #1e293b;
+    min-width: 220px;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+select:disabled {
+    background: #f1f5f9;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+select:focus {
+    outline: none;
+    border-color: #0d9488;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+}
+
+input[type="text"] {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background: #fff;
+    color: #1e293b;
+    min-width: 260px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #0d9488;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+}
+
+button {
+    padding: 0.5rem 1.25rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 0.88rem;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+button:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+/* === Results container === */
+
+.results {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    padding: 1.5rem;
+    min-height: 120px;
+}
+
+/* === Messaging === */
+
+.placeholder {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 2.5rem 0;
+}
+
+.no-results {
+    color: #64748b;
+    font-size: 0.95rem;
+    text-align: center;
+    padding: 2.5rem 0;
+    font-weight: 500;
+}
+
+.error-message {
+    color: #dc2626;
+    font-size: 0.9rem;
+    padding: 1rem 1.25rem;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+}
+
+.result-count {
+    font-size: 0.82rem;
+    color: #64748b;
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+}
+
+/* ============================================================
+   DATA TABLES — core styles for all tables across the app
+   ============================================================ */
+
+.table-scroll {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    background: #fff;
+}
+
+table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    line-height: 1.5;
+}
+
+/* --- Table headers: sticky, dark background --- */
+
+.data-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #0f172a;
+    color: #e2e8f0;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: none;
+}
+
+.data-table thead th:first-child {
+    border-radius: 0;
+}
+
+/* --- Table cells: wrap by default --- */
+
+.data-table tbody td {
+    padding: 0.75rem 1rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: #334155;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: top;
+    word-break: break-word;
+    min-width: 100px;
+    max-width: 400px;
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* --- Zebra striping --- */
+
+.data-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+/* --- Row hover --- */
+
+.data-table tbody tr:hover {
+    background: #ecfdf5;
+    transition: background 0.1s;
+}
+
+.data-table tbody tr.row-expanded {
+    background: #ecfdf5;
+}
+
+/* --- Empty cells --- */
+
+td.empty-cell {
+    color: #cbd5e1;
+    font-style: italic;
+}
+
+/* --- Legacy table fallback (Screening results that don't use .data-table yet) --- */
+
+table:not(.data-table) {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table:not(.data-table) thead th {
+    text-align: left;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 0.6rem 0.75rem;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+table:not(.data-table) tbody td {
+    padding: 0.6rem 0.75rem;
+    font-size: 0.9rem;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: top;
+}
+
+table:not(.data-table) tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* ============================================================
+   TOOLTIP
+   ============================================================ */
+
+#cell-tooltip {
+    position: fixed;
+    z-index: 9999;
+    max-width: 420px;
+    padding: 0.6rem 0.85rem;
+    background: #1e293b;
+    color: #f1f5f9;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+#cell-tooltip.visible {
+    opacity: 1;
+}
+
+/* ============================================================
+   EXPANDABLE ROW
+   ============================================================ */
+
+.expanded-row td {
+    background: #eef2ff !important;
+    padding: 0 !important;
+    border-bottom: 2px solid #c7d2fe !important;
+}
+
+.expand-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 0.5rem 1.5rem;
+    padding: 1rem 1.25rem;
+}
+
+.expand-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.expand-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #6366f1;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.expand-value {
+    font-size: 0.88rem;
+    color: #1e293b;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+/* ============================================================
+   SHEET LIST (Phase 2)
+   ============================================================ */
+
+.sheet-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+    padding: 1rem 1.25rem;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.sheet-btn {
+    padding: 0.4rem 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 20px;
+    background: #fff;
+    font-size: 0.82rem;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.sheet-btn:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+.sheet-btn.active {
+    background: #0d9488;
+    border-color: #0d9488;
+    color: #fff;
+}
+
+.sheet-btn.active:hover {
+    background: #0f766e;
+}
+
+/* === Explorer info === */
+
+.explorer-info {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-bottom: 1rem;
+    padding: 0.5rem 0;
+    font-weight: 500;
+}
+
+/* ============================================================
+   PAGINATION (Phase 2)
+   ============================================================ */
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding: 0.75rem 0;
+}
+
+.pagination button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.page-info {
+    font-size: 0.85rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* ============================================================
+   GENE SUMMARY (Phase 3)
+   ============================================================ */
+
+.summary-stats {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    padding: 0.7rem 1.25rem;
+    background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+    border: 1px solid #a7f3d0;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    font-size: 0.88rem;
+    color: #334155;
+}
+
+.stat strong {
+    color: #0f172a;
+}
+
+/* Jump links */
+.jump-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding: 0.5rem 0;
+}
+
+.jump-label {
+    font-size: 0.78rem;
+    color: #64748b;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-right: 0.25rem;
+}
+
+.jump-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    color: #475569;
+    text-decoration: none;
+    transition: all 0.15s;
+}
+
+.jump-link:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+/* Badge */
+.badge {
+    display: inline-block;
+    padding: 0.1rem 0.5rem;
+    background: #e2e8f0;
+    border-radius: 10px;
+    font-size: 0.73rem;
+    color: #475569;
+    font-weight: 600;
+}
+
+/* Collapsible sections */
+.summary-section {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    margin-bottom: 0.85rem;
+    overflow: hidden;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1.25rem;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #0f172a;
+    user-select: none;
+    list-style: none;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    transition: background 0.1s;
+}
+
+.section-header:hover {
+    background: #f1f5f9;
+}
+
+.section-header::-webkit-details-marker {
+    display: none;
+}
+
+.section-header::before {
+    content: "\25B6";
+    font-size: 0.6rem;
+    color: #94a3b8;
+    transition: transform 0.15s;
+}
+
+details[open] > .section-header::before {
+    transform: rotate(90deg);
+}
+
+details:not([open]) > .section-header {
+    border-bottom: none;
+}
+
+.section-title {
+    flex: 1;
+}
+
+.summary-section .table-scroll {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Export button */
+#summary-export-btn {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #fff;
+    border-color: #0f172a;
+    font-weight: 500;
+}
+
+#summary-export-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+}
+
+#summary-export-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
